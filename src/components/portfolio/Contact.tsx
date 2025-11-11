@@ -50,13 +50,13 @@ const Contact = () => {
       const emailjs = await import("@emailjs/browser");
       
       // EmailJS configuration
-      const serviceId = "service_6t12iva"; // ✅ Your actual Service ID
-      const templateId = "template_contact"; // ❌ Need Template ID from you
+      const serviceId = "service_6t12iva"; // ✅ Your Service ID
+      const templateId = "template_37ehm4v"; // ✅ Your Template ID
       const publicKey = "YOUR_PUBLIC_KEY"; // ❌ Need Public Key from you
 
       // Check if EmailJS is properly configured
-      if (publicKey === "YOUR_PUBLIC_KEY" || templateId === "template_contact") {
-        throw new Error("EmailJS not fully configured - please provide Template ID and Public Key");
+      if (publicKey === "YOUR_PUBLIC_KEY") {
+        throw new Error("EmailJS not fully configured - please provide Public Key");
       }
 
       const templateParams = {
@@ -87,7 +87,7 @@ const Contact = () => {
       let errorMessage = "❌ Error sending message. ";
       
       if (error instanceof Error && error.message?.includes("not fully configured")) {
-        errorMessage = "📧 EmailJS setup incomplete. Please complete steps 3 & 4 below.";
+        errorMessage = "📧 EmailJS almost ready! Only need Public Key to complete setup.";
       } else if (error instanceof Error && error.message?.includes("not configured")) {
         errorMessage += "Please follow the EmailJS setup instructions first.";
       } else {
@@ -170,18 +170,29 @@ const Contact = () => {
               {/* Setup Progress */}
               <div className="mt-8 space-y-4">
                 <div className="p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
-                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">✅ Step 1 Complete: Gmail Service Connected</h4>
+                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">✅ Gmail Service Connected</h4>
                   <p className="text-sm text-green-600 dark:text-green-300">
                     Service ID: <code>service_6t12iva</code>
                   </p>
                 </div>
 
+                <div className="p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
+                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">✅ Email Template Created</h4>
+                  <p className="text-sm text-green-600 dark:text-green-300">
+                    Template ID: <code>template_37ehm4v</code>
+                  </p>
+                </div>
+
                 <div className="p-4 bg-yellow-50 dark:bg-yellow-950/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
-                  <h4 className="font-medium text-yellow-800 dark:text-yellow-200 mb-2">⏳ Next Steps Required</h4>
-                  <div className="text-sm text-yellow-600 dark:text-yellow-300 space-y-2">
-                    <p><strong>Step 3:</strong> Create Email Template (get Template ID)</p>
-                    <p><strong>Step 4:</strong> Get Public Key</p>
-                    <p>See setup instructions below ↓</p>
+                  <h4 className="font-medium text-yellow-800 dark:text-yellow-200 mb-2">⏳ Final Step: Get Public Key</h4>
+                  <div className="text-sm text-yellow-600 dark:text-yellow-300">
+                    <p><strong>Instructions:</strong></p>
+                    <ol className="list-decimal list-inside space-y-1 ml-2 mt-1">
+                      <li>Go to EmailJS Dashboard</li>
+                      <li>Click <strong>"Account"</strong> in sidebar</li>
+                      <li>Copy your <strong>"Public Key"</strong></li>
+                      <li>Share it with me here</li>
+                    </ol>
                   </div>
                 </div>
               </div>
@@ -280,31 +291,18 @@ const Contact = () => {
 
                   {submitStatus === "error" && (
                     <p className="text-sm text-red-600 text-center">
-                      Configuration incomplete. Please complete EmailJS setup.
+                      Configuration incomplete. Please provide Public Key to complete setup.
                     </p>
                   )}
 
-                  {/* EmailJS Setup Instructions */}
-                  <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">📧 Complete EmailJS Setup</h4>
-                    <div className="text-xs text-blue-600 dark:text-blue-300 space-y-2">
-                      <p><strong>Step 3:</strong> Create Email Template</p>
-                      <ol className="list-decimal list-inside space-y-1 ml-2">
-                        <li>Go to EmailJS Dashboard → Email Templates</li>
-                        <li>Click "Create New Template"</li>
-                        <li>Name: "Portfolio Contact"</li>
-                        <li>Subject: "New Portfolio Contact from {'{'}from_name{'}'}"</li>
-                        <li>To Email: "shamiur.sunny@gmail.com"</li>
-                        <li>Copy the Template ID (e.g., template_xyz789)</li>
-                      </ol>
-                      
-                      <p className="mt-2"><strong>Step 4:</strong> Get Public Key</p>
-                      <ol className="list-decimal list-inside space-y-1 ml-2">
-                        <li>Go to Dashboard → Account</li>
-                        <li>Copy Public Key (e.g., user_abc123)</li>
-                      </ol>
-                      
-                      <p className="mt-2">Once you have both, message me and I'll update the code!</p>
+                  {/* Setup Status */}
+                  <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">📧 EmailJS Setup Status</h4>
+                    <div className="text-xs text-blue-600 dark:text-blue-300 space-y-1">
+                      <p>✅ Gmail Service: Connected</p>
+                      <p>✅ Email Template: Created</p>
+                      <p>⏳ Public Key: Required</p>
+                      <p className="mt-2 font-medium">Just need your Public Key to complete!</p>
                     </div>
                   </div>
                 </div>
