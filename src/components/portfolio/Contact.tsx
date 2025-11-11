@@ -50,13 +50,13 @@ const Contact = () => {
       const emailjs = await import("@emailjs/browser");
       
       // EmailJS configuration
-      const serviceId = "service_portfolio"; // Replace with your Service ID
-      const templateId = "template_contact"; // Replace with your Template ID
-      const publicKey = "YOUR_PUBLIC_KEY"; // Replace with your Public Key
+      const serviceId = "service_6t12iva"; // ✅ Your actual Service ID
+      const templateId = "template_contact"; // ❌ Need Template ID from you
+      const publicKey = "YOUR_PUBLIC_KEY"; // ❌ Need Public Key from you
 
       // Check if EmailJS is properly configured
-      if (publicKey === "YOUR_PUBLIC_KEY") {
-        throw new Error("EmailJS not configured - please follow setup instructions");
+      if (publicKey === "YOUR_PUBLIC_KEY" || templateId === "template_contact") {
+        throw new Error("EmailJS not fully configured - please provide Template ID and Public Key");
       }
 
       const templateParams = {
@@ -78,18 +78,20 @@ const Contact = () => {
       setFormData({ name: "", email: "", subject: "", message: "" });
       
       // Show success message
-      alert("Thank you for your message! I'll get back to you soon at shamiur.sunny@gmail.com");
+      alert("🎉 Success! Message sent to shamiur.sunny@gmail.com");
       
     } catch (error: unknown) {
       console.error("Error sending email:", error);
       setSubmitStatus("error");
       
-      let errorMessage = "Sorry, there was an error sending your message. ";
+      let errorMessage = "❌ Error sending message. ";
       
-      if (error instanceof Error && error.message?.includes("not configured")) {
+      if (error instanceof Error && error.message?.includes("not fully configured")) {
+        errorMessage = "📧 EmailJS setup incomplete. Please complete steps 3 & 4 below.";
+      } else if (error instanceof Error && error.message?.includes("not configured")) {
         errorMessage += "Please follow the EmailJS setup instructions first.";
       } else {
-        errorMessage += "Please try again or contact me directly at shamiur.sunny@gmail.com";
+        errorMessage += "Please try again or contact directly at shamiur.sunny@gmail.com";
       }
       
       alert(errorMessage);
@@ -163,6 +165,25 @@ const Contact = () => {
                     </a>
                   );
                 })}
+              </div>
+
+              {/* Setup Progress */}
+              <div className="mt-8 space-y-4">
+                <div className="p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
+                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">✅ Step 1 Complete: Gmail Service Connected</h4>
+                  <p className="text-sm text-green-600 dark:text-green-300">
+                    Service ID: <code>service_6t12iva</code>
+                  </p>
+                </div>
+
+                <div className="p-4 bg-yellow-50 dark:bg-yellow-950/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                  <h4 className="font-medium text-yellow-800 dark:text-yellow-200 mb-2">⏳ Next Steps Required</h4>
+                  <div className="text-sm text-yellow-600 dark:text-yellow-300 space-y-2">
+                    <p><strong>Step 3:</strong> Create Email Template (get Template ID)</p>
+                    <p><strong>Step 4:</strong> Get Public Key</p>
+                    <p>See setup instructions below ↓</p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -259,16 +280,32 @@ const Contact = () => {
 
                   {submitStatus === "error" && (
                     <p className="text-sm text-red-600 text-center">
-                      Failed to send message. Please try again or contact directly.
+                      Configuration incomplete. Please complete EmailJS setup.
                     </p>
                   )}
 
-                  {/* EmailJS Setup Notice */}
-                  <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">Setup Required</h4>
-                    <p className="text-xs text-blue-600 dark:text-blue-300">
-                      To enable email functionality, please follow the EmailJS setup instructions in <code>src/lib/emailjs-setup.md</code>
-                    </p>
+                  {/* EmailJS Setup Instructions */}
+                  <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">📧 Complete EmailJS Setup</h4>
+                    <div className="text-xs text-blue-600 dark:text-blue-300 space-y-2">
+                      <p><strong>Step 3:</strong> Create Email Template</p>
+                      <ol className="list-decimal list-inside space-y-1 ml-2">
+                        <li>Go to EmailJS Dashboard → Email Templates</li>
+                        <li>Click "Create New Template"</li>
+                        <li>Name: "Portfolio Contact"</li>
+                        <li>Subject: "New Portfolio Contact from {'{'}from_name{'}'}"</li>
+                        <li>To Email: "shamiur.sunny@gmail.com"</li>
+                        <li>Copy the Template ID (e.g., template_xyz789)</li>
+                      </ol>
+                      
+                      <p className="mt-2"><strong>Step 4:</strong> Get Public Key</p>
+                      <ol className="list-decimal list-inside space-y-1 ml-2">
+                        <li>Go to Dashboard → Account</li>
+                        <li>Copy Public Key (e.g., user_abc123)</li>
+                      </ol>
+                      
+                      <p className="mt-2">Once you have both, message me and I'll update the code!</p>
+                    </div>
                   </div>
                 </div>
               </form>
