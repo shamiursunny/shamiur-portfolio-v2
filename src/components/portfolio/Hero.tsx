@@ -18,14 +18,14 @@ const Hero = () => {
       <div className="container mx-auto px-4 text-center">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            John Doe
+            Shamiur Rashid Sunny
           </h1>
           <h2 className="text-xl md:text-2xl text-muted-foreground mb-8">
-            Full Stack Developer & UI/UX Designer
+            Full Stack Developer & Software Engineer
           </h2>
           <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-            I create beautiful, functional digital experiences that solve real-world problems.
-            Passionate about clean code, elegant design, and innovative solutions.
+            Passionate about creating innovative digital solutions and exceptional user experiences. 
+            Building scalable applications with modern technologies and clean code.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -49,6 +49,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-card hover:bg-accent transition-colors"
+              title="GitHub"
             >
               <Github size={20} />
             </a>
@@ -57,12 +58,14 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 rounded-full bg-card hover:bg-accent transition-colors"
+              title="LinkedIn"
             >
               <Linkedin size={20} />
             </a>
             <a
-              href="mailto:john@example.com"
+              href="mailto:shamiur@engineer.com"
               className="p-3 rounded-full bg-card hover:bg-accent transition-colors"
+              title="Email"
             >
               <Mail size={20} />
             </a>

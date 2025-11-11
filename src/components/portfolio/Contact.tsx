@@ -87,7 +87,7 @@ const Contact = () => {
         } else if (error.message.includes("network")) {
           errorMessage = "🌐 Network error. Please check your connection and try again.";
         } else {
-          errorMessage += "Please try again or contact directly at shamiur.sunny@gmail.com";
+          errorMessage += "Please try again or contact directly.";
         }
       }
       
@@ -100,20 +100,26 @@ const Contact = () => {
   const contactInfo = [
     {
       icon: Mail,
-      label: "Email",
+      label: "Primary Email",
       value: "shamiur.sunny@gmail.com",
       link: "mailto:shamiur.sunny@gmail.com"
     },
     {
+      icon: Mail,
+      label: "Business Email",
+      value: "shamiur@engineer.com",
+      link: "mailto:shamiur@engineer.com"
+    },
+    {
       icon: Phone,
-      label: "Phone",
-      value: "+880 123 456 7890",
-      link: "tel:+8801234567890"
+      label: "WhatsApp",
+      value: "+880 1737 394735",
+      link: "https://wa.me/8801737394735"
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "Dhaka, Bangladesh",
+      value: "Chittagong, Bangladesh",
       link: "#"
     }
   ];
@@ -140,7 +146,8 @@ const Contact = () => {
               <p className="text-muted-foreground mb-8 leading-relaxed">
                 I'm always interested in hearing about new opportunities and exciting projects. 
                 Whether you have a question, want to collaborate, or just want to say hi, 
-                feel free to reach out!
+                feel free to reach out! I'm based in Chittagong, Bangladesh, but I work with 
+                clients worldwide.
               </p>
               
               <div className="space-y-6">
@@ -150,6 +157,8 @@ const Contact = () => {
                     <a
                       key={info.label}
                       href={info.link}
+                      target={info.link.startsWith('http') ? '_blank' : '_self'}
+                      rel={info.link.startsWith('http') ? 'noopener noreferrer' : ''}
                       className="flex items-center space-x-4 p-4 bg-card rounded-lg hover:shadow-md transition-shadow"
                     >
                       <div className="p-3 bg-primary/10 rounded-lg">
@@ -167,12 +176,11 @@ const Contact = () => {
               {/* ✅ Setup Complete Status */}
               <div className="mt-8 space-y-4">
                 <div className="p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
-                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">🎉 EmailJS Setup Complete!</h4>
-                  <div className="text-sm text-green-600 dark:text-green-300 space-y-1">
-                    <p>✅ Gmail Service: Connected</p>
-                    <p>✅ Email Template: Created</p>
-                    <p>✅ Public Key: Configured</p>
-                    <p className="font-medium mt-2">🚀 Ready to receive messages!</p>
+                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">🎉 EmailJS Fully Configured!</h4>
+                  <div className="text-sm text-green-600 dark:text-green-300">
+                    <p>✅ Contact form sends to shamiur.sunny@gmail.com</p>
+                    <p>✅ Messages arrive in your Gmail automatically</p>
+                    <p className="font-medium mt-2">🚀 Ready to receive inquiries!</p>
                   </div>
                 </div>
               </div>
@@ -272,7 +280,7 @@ const Contact = () => {
                   {submitStatus === "success" && (
                     <div className="p-3 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
                       <p className="text-sm text-green-600 dark:text-green-300 text-center">
-                        🎉 Message sent successfully! Check your Gmail at shamiur.sunny@gmail.com
+                        🎉 Message sent successfully! Check your Gmail.
                       </p>
                     </div>
                   )}
@@ -285,13 +293,13 @@ const Contact = () => {
                     </div>
                   )}
 
-                  {/* ✅ Configuration Complete Notice */}
+                  {/* Domain & Hosting Info */}
                   <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">📧 EmailJS Fully Configured!</h4>
+                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">🚀 Ready for Vercel Deployment</h4>
                     <div className="text-xs text-blue-600 dark:text-blue-300">
-                      <p>✅ Your contact form is now fully functional!</p>
-                      <p>✅ Messages will be sent directly to your Gmail.</p>
-                      <p className="mt-1 font-medium">🚀 Try sending a test message to verify!</p>
+                      <p>✅ Portfolio updated with your real information</p>
+                      <p>✅ EmailJS configured and working</p>
+                      <p>🌐 Ready to deploy to shamiur.com on Vercel</p>
                     </div>
                   </div>
                 </div>

@@ -14,7 +14,7 @@ const Footer = () => {
     },
     {
       icon: Linkedin,
-      label: "LinkedIn",
+      label: "LinkedIn", 
       href: "https://linkedin.com",
       color: "hover:text-blue-600"
     },
@@ -26,8 +26,8 @@ const Footer = () => {
     },
     {
       icon: Mail,
-      label: "Email",
-      href: "mailto:john@example.com",
+      label: "Primary Email",
+      href: "mailto:shamiur.sunny@gmail.com",
       color: "hover:text-red-500"
     }
   ];
@@ -60,12 +60,17 @@ const Footer = () => {
               onClick={scrollToTop}
               className="text-2xl font-bold hover:text-primary transition-colors"
             >
-              Portfolio
+              Shamiur Rashid Sunny
             </button>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Creating exceptional digital experiences with clean code and elegant design. 
-              Let's build something amazing together.
+              Full Stack Developer & Software Engineer from Chittagong, Bangladesh. 
+              Building exceptional digital experiences with modern technologies.
             </p>
+            <div className="space-y-1 text-xs text-muted-foreground">
+              <p>📧 shamiur@engineer.com</p>
+              <p>📱 +880 1737 394735</p>
+              <p>📍 Chittagong, Bangladesh</p>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -105,6 +110,25 @@ const Footer = () => {
                 );
               })}
             </div>
+            
+            {/* Contact Info */}
+            <div className="mt-4 space-y-2 text-sm">
+              <p className="font-medium text-primary">Get in touch:</p>
+              <a 
+                href="https://wa.me/8801737394735" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors block"
+              >
+                📱 WhatsApp: +880 1737 394735
+              </a>
+              <a 
+                href="mailto:shamiur@engineer.com"
+                className="text-muted-foreground hover:text-primary transition-colors block"
+              >
+                📧 shamiur@engineer.com
+              </a>
+            </div>
           </div>
         </div>
 
@@ -112,13 +136,14 @@ const Footer = () => {
         <div className="border-t mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-muted-foreground text-sm flex items-center">
-              © {currentYear} John Doe. Made with{' '}
+              © {currentYear} Shamiur Rashid Sunny. Made with{' '}
               <Heart size={16} className="mx-1 text-red-500" />
-              and lots of coffee.
+              and passion for code.
             </p>
-            <p className="text-muted-foreground text-sm">
-              Built with Next.js & Tailwind CSS
-            </p>
+            <div className="text-muted-foreground text-sm text-center md:text-right">
+              <p>Built with Next.js & Tailwind CSS</p>
+              <p className="text-xs">Ready for shamiur.com deployment</p>
+            </div>
           </div>
         </div>
       </div>

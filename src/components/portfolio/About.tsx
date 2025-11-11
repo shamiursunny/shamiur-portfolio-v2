@@ -34,25 +34,31 @@ const About = () => {
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
             <p className="text-muted-foreground text-lg">
-              Passionate developer with a love for creating exceptional digital experiences
+              Passionate developer with expertise in modern web technologies
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className={`space-y-6 ${isVisible ? "animate-in slide-in-from-left duration-700" : "opacity-0"}`}>
-              <h3 className="text-2xl font-semibold mb-4">Hello! I'm John Doe</h3>
+              <h3 className="text-2xl font-semibold mb-4">Hello! I'm Shamiur Rashid Sunny</h3>
               <p className="text-muted-foreground leading-relaxed">
-                I'm a passionate full-stack developer with over 5 years of experience 
-                creating web applications that combine beautiful design with robust functionality. 
-                I specialize in modern JavaScript frameworks and have a keen eye for UI/UX design.
+                I'm a passionate Full Stack Developer and Software Engineer based in Chittagong, Bangladesh. 
+                With expertise in modern web technologies, I specialize in creating scalable, user-friendly 
+                applications that solve real-world problems.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                When I'm not coding, you'll find me exploring new technologies, contributing 
-                to open-source projects, or sharing knowledge with the developer community 
-                through blog posts and speaking engagements.
+                My journey in software development started with a curiosity about how things work on the web. 
+                Today, I build comprehensive solutions using cutting-edge technologies like React, Next.js, 
+                Node.js, and cloud platforms. I'm passionate about clean code, best practices, and 
+                delivering exceptional user experiences.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                When I'm not coding, you'll find me exploring new technologies, contributing to open-source 
+                projects, or sharing knowledge with the developer community. I'm always eager to take on 
+                new challenges and collaborate on innovative projects.
               </p>
               <div className="flex flex-wrap gap-2">
-                {["React", "Next.js", "TypeScript", "Node.js", "Python"].map((skill) => (
+                {["React", "Next.js", "TypeScript", "Node.js", "Python", "MongoDB", "PostgreSQL"].map((skill) => (
                   <span
                     key={skill}
                     className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
@@ -94,13 +100,26 @@ const About = () => {
 
                   <div>
                     <div className="flex justify-between mb-2">
-                      <span className="text-sm font-medium">UI/UX Design</span>
+                      <span className="text-sm font-medium">Cloud & DevOps</span>
                       <span className="text-sm text-muted-foreground">85%</span>
                     </div>
                     <div className="w-full bg-muted rounded-full h-2">
                       <div 
                         className="bg-primary h-2 rounded-full transition-all duration-1000 delay-400"
                         style={{ width: isVisible ? "85%" : "0%" }}
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between mb-2">
+                      <span className="text-sm font-medium">UI/UX Design</span>
+                      <span className="text-sm text-muted-foreground">80%</span>
+                    </div>
+                    <div className="w-full bg-muted rounded-full h-2">
+                      <div 
+                        className="bg-primary h-2 rounded-full transition-all duration-1000 delay-600"
+                        style={{ width: isVisible ? "80%" : "0%" }}
                       ></div>
                     </div>
                   </div>
