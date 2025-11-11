@@ -20,12 +20,21 @@ const Hero = () => {
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
             Shamiur Rashid Sunny
           </h1>
-          <h2 className="text-xl md:text-2xl text-muted-foreground mb-8">
-            Full Stack Developer & Software Engineer
-          </h2>
+          <div className="space-y-2 mb-8">
+            <h2 className="text-xl md:text-2xl text-muted-foreground font-semibold">
+              Full Stack Developer
+            </h2>
+            <h2 className="text-xl md:text-2xl text-muted-foreground font-semibold">
+              DevSecOps Engineer
+            </h2>
+            <h2 className="text-xl md:text-2xl text-muted-foreground font-semibold">
+              Data Scientist
+            </h2>
+          </div>
           <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-            Passionate about creating innovative digital solutions and exceptional user experiences. 
-            Building scalable applications with modern technologies and clean code.
+            Bridging the gap between development, security, operations, and data science. 
+            Building secure, scalable applications with intelligent data-driven solutions 
+            and automated DevSecOps pipelines.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">

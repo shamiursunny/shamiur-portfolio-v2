@@ -134,7 +134,7 @@ const Contact = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
           <p className="text-muted-foreground text-lg">
-            Have a project in mind? Let's work together
+            Let's collaborate on your next Full Stack, DevSecOps, or Data Science project
           </p>
         </div>
 
@@ -142,13 +142,26 @@ const Contact = () => {
           <div className="grid md:grid-cols-2 gap-12">
             {/* Contact Info */}
             <div className={`${isVisible ? "animate-in slide-in-from-left duration-700" : "opacity-0"}`}>
-              <h3 className="text-2xl font-semibold mb-6">Let's Talk</h3>
+              <h3 className="text-2xl font-semibold mb-6">Let's Build Something Amazing</h3>
               <p className="text-muted-foreground mb-8 leading-relaxed">
-                I'm always interested in hearing about new opportunities and exciting projects. 
-                Whether you have a question, want to collaborate, or just want to say hi, 
-                feel free to reach out! I'm based in Chittagong, Bangladesh, but I work with 
-                clients worldwide.
+                As a Full Stack Developer, DevSecOps Engineer, and Data Scientist, I bring a unique 
+                combination of skills to tackle complex technical challenges. Whether you need a secure 
+                web application, automated deployment pipeline, or data-driven insights, I'm here to help 
+                bring your vision to life.
               </p>
+              
+              <div className="space-y-6 mb-8">
+                <div className="p-4 bg-card rounded-lg border">
+                  <h4 className="font-semibold mb-2 text-primary">What I Can Help With:</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Full-stack web application development</li>
+                    <li>• DevSecOps and cloud infrastructure setup</li>
+                    <li>• Data science and machine learning projects</li>
+                    <li>• Security auditing and compliance</li>
+                    <li>• Automated CI/CD pipeline implementation</li>
+                  </ul>
+                </div>
+              </div>
               
               <div className="space-y-6">
                 {contactInfo.map((info, index) => {
@@ -176,11 +189,12 @@ const Contact = () => {
               {/* ✅ Setup Complete Status */}
               <div className="mt-8 space-y-4">
                 <div className="p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
-                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">🎉 EmailJS Fully Configured!</h4>
+                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">🎉 Professional Portfolio Ready!</h4>
                   <div className="text-sm text-green-600 dark:text-green-300">
-                    <p>✅ Contact form sends to shamiur.sunny@gmail.com</p>
-                    <p>✅ Messages arrive in your Gmail automatically</p>
-                    <p className="font-medium mt-2">🚀 Ready to receive inquiries!</p>
+                    <p>✅ Full Stack Developer expertise showcased</p>
+                    <p>✅ DevSecOps engineering capabilities highlighted</p>
+                    <p>✅ Data science projects and skills displayed</p>
+                    <p className="font-medium mt-2">🚀 Ready for shamiur.com deployment!</p>
                   </div>
                 </div>
               </div>
@@ -228,23 +242,29 @@ const Contact = () => {
 
                   <div>
                     <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                      Subject
+                      Project Type
                     </label>
-                    <input
-                      type="text"
+                    <select
                       id="subject"
                       name="subject"
                       value={formData.subject}
-                      onChange={handleInputChange}
+                      onChange={handleInputChange as any}
                       disabled={isSubmitting}
                       className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors disabled:opacity-50"
-                      placeholder="What is this about?"
-                    />
+                    >
+                      <option value="">Select project type...</option>
+                      <option value="Full Stack Development">Full Stack Development</option>
+                      <option value="DevSecOps Engineering">DevSecOps Engineering</option>
+                      <option value="Data Science Project">Data Science Project</option>
+                      <option value="Cloud Infrastructure">Cloud Infrastructure</option>
+                      <option value="Security Audit">Security Audit</option>
+                      <option value="Consultation">Consultation</option>
+                    </select>
                   </div>
                   
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium mb-2">
-                      Message *
+                      Project Details *
                     </label>
                     <textarea
                       id="message"
@@ -255,7 +275,7 @@ const Contact = () => {
                       disabled={isSubmitting}
                       rows={5}
                       className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-none disabled:opacity-50"
-                      placeholder="Tell me about your project..."
+                      placeholder="Tell me about your project requirements, timeline, and goals..."
                     />
                   </div>
                   
@@ -293,13 +313,14 @@ const Contact = () => {
                     </div>
                   )}
 
-                  {/* Domain & Hosting Info */}
+                  {/* Professional Services Info */}
                   <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">🚀 Ready for Vercel Deployment</h4>
+                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">💼 Professional Services</h4>
                     <div className="text-xs text-blue-600 dark:text-blue-300">
-                      <p>✅ Portfolio updated with your real information</p>
-                      <p>✅ EmailJS configured and working</p>
-                      <p>🌐 Ready to deploy to shamiur.com on Vercel</p>
+                      <p>📧 shamiur.sunny@gmail.com (Primary)</p>
+                      <p>💼 shamiur@engineer.com (Business)</p>
+                      <p>📱 Available for remote consultations worldwide</p>
+                      <p className="mt-1 font-medium">Ready to discuss your next project!</p>
                     </div>
                   </div>
                 </div>

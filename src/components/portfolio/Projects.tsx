@@ -26,50 +26,56 @@ const Projects = () => {
 
   const projects = [
     {
-      title: "E-commerce Platform",
-      description: "A full-stack e-commerce solution with payment integration, inventory management, and admin dashboard.",
+      title: "Secure E-commerce Platform",
+      description: "Full-stack e-commerce solution with advanced security features, DevSecOps pipeline, and real-time analytics. Includes PCI compliance and automated security testing.",
       image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=250&fit=crop",
-      technologies: ["React", "Node.js", "MongoDB", "Stripe API"],
+      technologies: ["React", "Node.js", "PostgreSQL", "Docker", "Kubernetes", "AWS"],
+      category: "Full Stack + DevSecOps",
       liveLink: "#",
       githubLink: "#"
     },
     {
-      title: "Task Management App",
-      description: "Collaborative task management application with real-time updates, team collaboration, and progress tracking.",
+      title: "ML-Powered Analytics Dashboard",
+      description: "Real-time business intelligence dashboard with predictive analytics, automated reporting, and machine learning insights. Processes millions of data points.",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop",
+      technologies: ["Python", "FastAPI", "TensorFlow", "PostgreSQL", "React", "Docker"],
+      category: "Data Science",
+      liveLink: "#",
+      githubLink: "#"
+    },
+    {
+      title: "DevSecOps CI/CD Pipeline",
+      description: "Automated deployment pipeline with security scanning, code quality checks, and compliance monitoring. Reduces deployment time by 80%.",
       image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=250&fit=crop",
-      technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+      technologies: ["Jenkins", "Docker", "Kubernetes", "SonarQube", "Terraform", "AWS"],
+      category: "DevSecOps",
       liveLink: "#",
       githubLink: "#"
     },
     {
-      title: "Weather Dashboard",
-      description: "Beautiful weather dashboard with location-based forecasts, interactive maps, and historical data visualization.",
+      title: "Weather Intelligence Platform",
+      description: "Weather prediction system using machine learning models, real-time data processing, and interactive visualizations for climate analysis.",
       image: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=400&h=250&fit=crop",
-      technologies: ["React", "Chart.js", "OpenWeather API", "CSS3"],
+      technologies: ["Python", "FastAPI", "React", "PostgreSQL", "Machine Learning", "Docker"],
+      category: "Data Science + Full Stack",
       liveLink: "#",
       githubLink: "#"
     },
     {
-      title: "Recipe Sharing Platform",
-      description: "Social platform for sharing recipes with photo uploads, ratings, search functionality, and meal planning.",
-      image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=250&fit=crop",
-      technologies: ["Vue.js", "Express.js", "MySQL", "Cloudinary"],
+      title: "Secure Cloud Infrastructure",
+      description: "Multi-cloud deployment architecture with automated scaling, security compliance, and disaster recovery. Achieved 99.9% uptime.",
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=250&fit=crop",
+      technologies: ["AWS", "Azure", "Terraform", "Kubernetes", "Docker", "Monitoring"],
+      category: "DevOps + Security",
       liveLink: "#",
       githubLink: "#"
     },
     {
-      title: "Finance Tracker",
-      description: "Personal finance tracking application with expense categorization, budgeting tools, and financial insights.",
+      title: "Customer Churn Prediction Model",
+      description: "Machine learning model to predict customer churn with 94% accuracy. Includes automated retraining pipeline and real-time scoring.",
       image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=250&fit=crop",
-      technologies: ["React Native", "Firebase", "Chart.js", "Redux"],
-      liveLink: "#",
-      githubLink: "#"
-    },
-    {
-      title: "Code Review Tool",
-      description: "Developer tool for automated code review with syntax analysis, security scanning, and best practices.",
-      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=250&fit=crop",
-      technologies: ["Angular", "Node.js", "Docker", "ESLint API"],
+      technologies: ["Python", "Scikit-learn", "Pandas", "PostgreSQL", "FastAPI", "Docker"],
+      category: "Data Science",
       liveLink: "#",
       githubLink: "#"
     }
@@ -85,7 +91,7 @@ const Projects = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
           <p className="text-muted-foreground text-lg">
-            Here are some of my recent works and personal projects
+            Showcasing expertise in Full Stack Development, DevSecOps, and Data Science
           </p>
         </div>
 
@@ -124,6 +130,11 @@ const Projects = () => {
                     <Github size={16} />
                   </a>
                 </div>
+                <div className="absolute top-4 left-4">
+                  <span className="px-3 py-1 bg-primary/90 text-white text-xs rounded-full font-medium">
+                    {project.category}
+                  </span>
+                </div>
               </div>
 
               <div className="p-6">
@@ -144,6 +155,27 @@ const Projects = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Project Categories Summary */}
+        <div className="mt-16 max-w-4xl mx-auto">
+          <div className="bg-gradient-to-r from-muted/50 to-muted/30 rounded-2xl p-8">
+            <h3 className="text-2xl font-semibold mb-6 text-center">Project Expertise</h3>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="text-center p-4 bg-card rounded-lg">
+                <h4 className="font-semibold mb-2 text-primary">Full Stack Applications</h4>
+                <p className="text-sm text-muted-foreground">Modern web apps with secure, scalable architecture</p>
+              </div>
+              <div className="text-center p-4 bg-card rounded-lg">
+                <h4 className="font-semibold mb-2 text-primary">DevSecOps Solutions</h4>
+                <p className="text-sm text-muted-foreground">Automated pipelines with security and compliance</p>
+              </div>
+              <div className="text-center p-4 bg-card rounded-lg">
+                <h4 className="font-semibold mb-2 text-primary">Data Science Projects</h4>
+                <p className="text-sm text-muted-foreground">ML models and analytics for business intelligence</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
