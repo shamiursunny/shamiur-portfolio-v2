@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send, Loader2 } from "lucide-react";
+import type { EmailJSResponseStatus } from '@emailjs/browser';
 
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    subject: "",
     message: ""
   });
   const sectionRef = useRef<HTMLElement>(null);
@@ -36,32 +40,81 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
-    // You can integrate with email services like EmailJS, Netlify Forms, etc.
-    alert("Thank you for your message! I'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
+
+    try {
+      // Dynamically import EmailJS to avoid SSR issues
+      const emailjs = await import("@emailjs/browser");
+      
+      // EmailJS configuration
+      const serviceId = "service_portfolio"; // Replace with your Service ID
+      const templateId = "template_contact"; // Replace with your Template ID
+      const publicKey = "YOUR_PUBLIC_KEY"; // Replace with your Public Key
+
+      // Check if EmailJS is properly configured
+      if (publicKey === "YOUR_PUBLIC_KEY") {
+        throw new Error("EmailJS not configured - please follow setup instructions");
+      }
+
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        subject: formData.subject || "Portfolio Contact Form",
+        message: formData.message,
+        to_email: "shamiur.sunny@gmail.com"
+      };
+
+      // Initialize EmailJS
+      emailjs.init(publicKey);
+
+      // Send the email
+      const response = await emailjs.send(serviceId, templateId, templateParams) as EmailJSResponseStatus;
+      
+      console.log("Email sent successfully:", response);
+      setSubmitStatus("success");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      
+      // Show success message
+      alert("Thank you for your message! I'll get back to you soon at shamiur.sunny@gmail.com");
+      
+    } catch (error: unknown) {
+      console.error("Error sending email:", error);
+      setSubmitStatus("error");
+      
+      let errorMessage = "Sorry, there was an error sending your message. ";
+      
+      if (error instanceof Error && error.message?.includes("not configured")) {
+        errorMessage += "Please follow the EmailJS setup instructions first.";
+      } else {
+        errorMessage += "Please try again or contact me directly at shamiur.sunny@gmail.com";
+      }
+      
+      alert(errorMessage);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const contactInfo = [
     {
       icon: Mail,
       label: "Email",
-      value: "john@example.com",
-      link: "mailto:john@example.com"
+      value: "shamiur.sunny@gmail.com",
+      link: "mailto:shamiur.sunny@gmail.com"
     },
     {
       icon: Phone,
       label: "Phone",
-      value: "+1 (555) 123-4567",
-      link: "tel:+15551234567"
+      value: "+880 123 456 7890",
+      link: "tel:+8801234567890"
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "San Francisco, CA",
+      value: "Dhaka, Bangladesh",
       link: "#"
     }
   ];
@@ -121,7 +174,7 @@ const Contact = () => {
                 <div className="space-y-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">
-                      Name
+                      Name *
                     </label>
                     <input
                       type="text"
@@ -130,14 +183,15 @@ const Contact = () => {
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors disabled:opacity-50"
                       placeholder="Your name"
                     />
                   </div>
                   
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium mb-2">
-                      Email
+                      Email *
                     </label>
                     <input
                       type="email"
@@ -146,14 +200,31 @@ const Contact = () => {
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors disabled:opacity-50"
                       placeholder="your@email.com"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="subject" className="block text-sm font-medium mb-2">
+                      Subject
+                    </label>
+                    <input
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleInputChange}
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors disabled:opacity-50"
+                      placeholder="What is this about?"
                     />
                   </div>
                   
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium mb-2">
-                      Message
+                      Message *
                     </label>
                     <textarea
                       id="message"
@@ -161,19 +232,44 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       required
+                      disabled={isSubmitting}
                       rows={5}
-                      className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-none"
+                      className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-none disabled:opacity-50"
                       placeholder="Tell me about your project..."
                     />
                   </div>
                   
                   <button
                     type="submit"
-                    className="w-full px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2"
+                    disabled={isSubmitting}
+                    className="w-full px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    <Send size={16} />
-                    <span>Send Message</span>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send size={16} />
+                        <span>Send Message</span>
+                      </>
+                    )}
                   </button>
+
+                  {submitStatus === "error" && (
+                    <p className="text-sm text-red-600 text-center">
+                      Failed to send message. Please try again or contact directly.
+                    </p>
+                  )}
+
+                  {/* EmailJS Setup Notice */}
+                  <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">Setup Required</h4>
+                    <p className="text-xs text-blue-600 dark:text-blue-300">
+                      To enable email functionality, please follow the EmailJS setup instructions in <code>src/lib/emailjs-setup.md</code>
+                    </p>
+                  </div>
                 </div>
               </form>
             </div>
