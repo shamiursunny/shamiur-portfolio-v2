@@ -49,19 +49,14 @@ const Contact = () => {
       // Dynamically import EmailJS to avoid SSR issues
       const emailjs = await import("@emailjs/browser");
       
-      // EmailJS configuration
-      const serviceId = "service_6t12iva"; // ✅ Your Service ID
-      const templateId = "template_37ehm4v"; // ✅ Your Template ID
-      const publicKey = "YOUR_PUBLIC_KEY"; // ❌ Need Public Key from you
-
-      // Check if EmailJS is properly configured
-      if (publicKey === "YOUR_PUBLIC_KEY") {
-        throw new Error("EmailJS not fully configured - please provide Public Key");
-      }
+      // ✅ Complete EmailJS Configuration
+      const serviceId = "service_6t12iva"; 
+      const templateId = "template_37ehm4v"; 
+      const publicKey = "2VAx9SdCgLXkejb0Z";
 
       const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
+        name: formData.name,
+        email: formData.email,
         subject: formData.subject || "Portfolio Contact Form",
         message: formData.message,
         to_email: "shamiur.sunny@gmail.com"
@@ -73,25 +68,27 @@ const Contact = () => {
       // Send the email
       const response = await emailjs.send(serviceId, templateId, templateParams) as EmailJSResponseStatus;
       
-      console.log("Email sent successfully:", response);
+      console.log("🎉 Email sent successfully:", response);
       setSubmitStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
       
       // Show success message
-      alert("🎉 Success! Message sent to shamiur.sunny@gmail.com");
+      alert("🎉 Success! Your message has been sent to shamiur.sunny@gmail.com\n\nCheck your Gmail inbox for confirmation!");
       
     } catch (error: unknown) {
-      console.error("Error sending email:", error);
+      console.error("❌ Error sending email:", error);
       setSubmitStatus("error");
       
       let errorMessage = "❌ Error sending message. ";
       
-      if (error instanceof Error && error.message?.includes("not fully configured")) {
-        errorMessage = "📧 EmailJS almost ready! Only need Public Key to complete setup.";
-      } else if (error instanceof Error && error.message?.includes("not configured")) {
-        errorMessage += "Please follow the EmailJS setup instructions first.";
-      } else {
-        errorMessage += "Please try again or contact directly at shamiur.sunny@gmail.com";
+      if (error instanceof Error) {
+        if (error.message.includes("FAILED")) {
+          errorMessage = "📧 Email sending failed. Please try again or contact directly.";
+        } else if (error.message.includes("network")) {
+          errorMessage = "🌐 Network error. Please check your connection and try again.";
+        } else {
+          errorMessage += "Please try again or contact directly at shamiur.sunny@gmail.com";
+        }
       }
       
       alert(errorMessage);
@@ -167,32 +164,15 @@ const Contact = () => {
                 })}
               </div>
 
-              {/* Setup Progress */}
+              {/* ✅ Setup Complete Status */}
               <div className="mt-8 space-y-4">
                 <div className="p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
-                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">✅ Gmail Service Connected</h4>
-                  <p className="text-sm text-green-600 dark:text-green-300">
-                    Service ID: <code>service_6t12iva</code>
-                  </p>
-                </div>
-
-                <div className="p-4 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
-                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">✅ Email Template Created</h4>
-                  <p className="text-sm text-green-600 dark:text-green-300">
-                    Template ID: <code>template_37ehm4v</code>
-                  </p>
-                </div>
-
-                <div className="p-4 bg-yellow-50 dark:bg-yellow-950/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
-                  <h4 className="font-medium text-yellow-800 dark:text-yellow-200 mb-2">⏳ Final Step: Get Public Key</h4>
-                  <div className="text-sm text-yellow-600 dark:text-yellow-300">
-                    <p><strong>Instructions:</strong></p>
-                    <ol className="list-decimal list-inside space-y-1 ml-2 mt-1">
-                      <li>Go to EmailJS Dashboard</li>
-                      <li>Click <strong>"Account"</strong> in sidebar</li>
-                      <li>Copy your <strong>"Public Key"</strong></li>
-                      <li>Share it with me here</li>
-                    </ol>
+                  <h4 className="font-medium text-green-800 dark:text-green-200 mb-2">🎉 EmailJS Setup Complete!</h4>
+                  <div className="text-sm text-green-600 dark:text-green-300 space-y-1">
+                    <p>✅ Gmail Service: Connected</p>
+                    <p>✅ Email Template: Created</p>
+                    <p>✅ Public Key: Configured</p>
+                    <p className="font-medium mt-2">🚀 Ready to receive messages!</p>
                   </div>
                 </div>
               </div>
@@ -289,20 +269,29 @@ const Contact = () => {
                     )}
                   </button>
 
-                  {submitStatus === "error" && (
-                    <p className="text-sm text-red-600 text-center">
-                      Configuration incomplete. Please provide Public Key to complete setup.
-                    </p>
+                  {submitStatus === "success" && (
+                    <div className="p-3 bg-green-50 dark:bg-green-950/20 rounded-lg border border-green-200 dark:border-green-800">
+                      <p className="text-sm text-green-600 dark:text-green-300 text-center">
+                        🎉 Message sent successfully! Check your Gmail at shamiur.sunny@gmail.com
+                      </p>
+                    </div>
                   )}
 
-                  {/* Setup Status */}
+                  {submitStatus === "error" && (
+                    <div className="p-3 bg-red-50 dark:bg-red-950/20 rounded-lg border border-red-200 dark:border-red-800">
+                      <p className="text-sm text-red-600 dark:text-red-300 text-center">
+                        ❌ Failed to send message. Please try again or contact directly.
+                      </p>
+                    </div>
+                  )}
+
+                  {/* ✅ Configuration Complete Notice */}
                   <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">📧 EmailJS Setup Status</h4>
-                    <div className="text-xs text-blue-600 dark:text-blue-300 space-y-1">
-                      <p>✅ Gmail Service: Connected</p>
-                      <p>✅ Email Template: Created</p>
-                      <p>⏳ Public Key: Required</p>
-                      <p className="mt-2 font-medium">Just need your Public Key to complete!</p>
+                    <h4 className="font-medium text-blue-800 dark:text-blue-200 mb-2 text-sm">📧 EmailJS Fully Configured!</h4>
+                    <div className="text-xs text-blue-600 dark:text-blue-300">
+                      <p>✅ Your contact form is now fully functional!</p>
+                      <p>✅ Messages will be sent directly to your Gmail.</p>
+                      <p className="mt-1 font-medium">🚀 Try sending a test message to verify!</p>
                     </div>
                   </div>
                 </div>
